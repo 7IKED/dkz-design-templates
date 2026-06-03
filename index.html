@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DkZ™ Design Templates — 4K Gallery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #060608;
+            --surface: #111116;
+            --surface-2: #1a1a22;
+            --accent: #fa1e4e;
+            --accent-glow: rgba(250, 30, 78, 0.3);
+            --green: #00ff88;
+            --yellow: #ffb800;
+            --text: #f0f0f2;
+            --text-dim: #888;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* === HEADER === */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(6, 6, 8, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px 40px;
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent), #ff6b35);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            font-size: 12px;
+            color: var(--text-dim);
+            font-weight: 400;
+        }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* === FILTER BAR === */
+        .filter-bar {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: var(--text-dim);
+            border-radius: 100px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+            background: var(--accent-glow);
+        }
+
+        .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .filter-count {
+            font-size: 11px;
+            opacity: 0.7;
+            margin-left: 4px;
+        }
+
+        /* === GALLERY GRID === */
+        .gallery {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 40px 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: var(--radius);
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            animation: fadeIn 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(250, 30, 78, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            aspect-ratio: 9/16;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .card.tablet .card-img {
+            aspect-ratio: 16/10;
+        }
+
+        .card:hover .card-img {
+            transform: scale(1.05);
+        }
+
+        .card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(6, 6, 8, 0.95));
+            transform: translateY(10px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .card-category {
+            font-size: 11px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(6, 6, 8, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+
+        .card-type {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--accent);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            color: white;
+            text-transform: uppercase;
+        }
+
+        /* === LIGHTBOX === */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.95);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            cursor: zoom-out;
+        }
+
+        .lightbox.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 0 80px rgba(250, 30, 78, 0.2);
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 44px;
+            height: 44px;
+            border: none;
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+        }
+
+        .lightbox-info {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--surface);
+            border: 1px solid var(--glass-border);
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-align: center;
+            z-index: 1001;
+        }
+
+        .lightbox-nav {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border: none;
+            background: var(--surface);
+            color: var(--text);
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 1001;
+            transition: background 0.2s;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent);
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        /* === EMPTY STATE === */
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-dim);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .header { padding: 16px 20px; }
+            .filter-bar { padding: 12px 20px; }
+            .gallery { padding: 0 20px 40px; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .stats { display: none; }
+        }
+
+        /* === SCROLLBAR === */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">D</div>
+                <div>
+                    <h1>DkZ™ Design Templates</h1>
+                    <span>4K Premium UI Mockups · Dark Glassmorphism</span>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number" id="totalCount">0</div>
+                    <div class="stat-label">Templates</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" id="catCount">0</div>
+                    <div class="stat-label">Kategorien</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">4K</div>
+                    <div class="stat-label">Aufloesung</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="filter-bar" id="filterBar">
+        <button class="filter-btn active" data-filter="all">Alle</button>
+    </div>
+
+    <div class="gallery" id="gallery"></div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <button class="lightbox-nav lightbox-prev" onclick="navLightbox(-1)">‹</button>
+        <button class="lightbox-nav lightbox-next" onclick="navLightbox(1)">›</button>
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-info">
+            <div class="card-title" id="lightboxTitle"></div>
+            <div class="card-category" id="lightboxCat"></div>
+        </div>
+    </div>
+
+    <script>
+        const CATEGORIES = {
+            '01_Login_Auth': { name: 'Login & Auth', emoji: '🔐' },
+            '02_Dashboard': { name: 'Dashboard', emoji: '📊' },
+            '03_Chat_Messaging': { name: 'Chat', emoji: '💬' },
+            '04_Ecommerce': { name: 'E-Commerce', emoji: '🛒' },
+            '05_Social_Media': { name: 'Social Media', emoji: '📱' },
+            '06_Music_Media': { name: 'Music & Media', emoji: '🎵' },
+            '07_Finance_Banking': { name: 'Finance', emoji: '💰' },
+            '08_Health_Fitness': { name: 'Health & Fitness', emoji: '💪' },
+            '09_Food_Restaurant': { name: 'Food', emoji: '🍕' },
+            '10_Travel_Maps': { name: 'Travel & Maps', emoji: '✈️' },
+            '11_Education': { name: 'Education', emoji: '🎓' },
+            '12_News_Blog': { name: 'News & Blog', emoji: '📰' },
+            '13_Settings_Profile': { name: 'Settings', emoji: '⚙️' },
+            '14_Onboarding_Splash': { name: 'Onboarding', emoji: '🚀' },
+            '15_Tablet_Layouts': { name: 'Tablet', emoji: '📱' }
+        };
+
+        const DESIGNS = [
+            { num: 1, file: '01_Login_Auth/01_login_dark_glass.png', title: 'Login Dark Glass', cat: '01_Login_Auth' },
+            { num: 2, file: '01_Login_Auth/02_signup_split.png', title: 'Signup Split Screen', cat: '01_Login_Auth' },
+            { num: 3, file: '01_Login_Auth/03_otp_verification.png', title: 'OTP Verification', cat: '01_Login_Auth' },
+            { num: 4, file: '01_Login_Auth/04_forgot_password.png', title: 'Forgot Password', cat: '01_Login_Auth' },
+            { num: 5, file: '01_Login_Auth/05_biometric_auth.png', title: 'Biometric Auth', cat: '01_Login_Auth' },
+            { num: 6, file: '01_Login_Auth/06_social_login.png', title: 'Social Login', cat: '01_Login_Auth' },
+            { num: 7, file: '01_Login_Auth/07_two_factor_setup.png', title: '2FA Setup', cat: '01_Login_Auth' },
+            { num: 8, file: '01_Login_Auth/08_password_strength.png', title: 'Password Strength', cat: '01_Login_Auth' },
+            { num: 9, file: '01_Login_Auth/09_welcome_onboard_auth.png', title: 'Welcome Onboard', cat: '01_Login_Auth' },
+            { num: 10, file: '01_Login_Auth/10_tablet_login.png', title: 'Tablet Login', cat: '01_Login_Auth', tablet: true },
+            { num: 11, file: '02_Dashboard/11_dashboard_overview.png', title: 'Dashboard Overview', cat: '02_Dashboard' },
+            { num: 12, file: '02_Dashboard/12_analytics_charts.png', title: 'Analytics Charts', cat: '02_Dashboard' },
+            { num: 13, file: '02_Dashboard/13_stats_cards_grid.png', title: 'Stats Cards Grid', cat: '02_Dashboard' },
+            { num: 14, file: '02_Dashboard/14_realtime_monitor.png', title: 'Realtime Monitor', cat: '02_Dashboard' },
+            { num: 15, file: '02_Dashboard/15_sales_dashboard.png', title: 'Sales Dashboard', cat: '02_Dashboard' },
+            { num: 16, file: '02_Dashboard/16_user_analytics.png', title: 'User Analytics', cat: '02_Dashboard' },
+            { num: 17, file: '02_Dashboard/17_performance_metrics.png', title: 'Performance Metrics', cat: '02_Dashboard' },
+            { num: 18, file: '02_Dashboard/18_project_dashboard.png', title: 'Project Dashboard', cat: '02_Dashboard' },
+            { num: 19, file: '02_Dashboard/19_crypto_dashboard.png', title: 'Crypto Dashboard', cat: '02_Dashboard' },
+            { num: 20, file: '02_Dashboard/20_tablet_dashboard.png', title: 'Tablet Dashboard', cat: '02_Dashboard', tablet: true },
+            { num: 21, file: '03_Chat_Messaging/21_chat_conversation.png', title: 'Chat Conversation', cat: '03_Chat_Messaging' },
+            { num: 22, file: '03_Chat_Messaging/22_chat_list.png', title: 'Chat List', cat: '03_Chat_Messaging' },
+            { num: 23, file: '03_Chat_Messaging/23_ai_chatbot.png', title: 'AI Chatbot', cat: '03_Chat_Messaging' },
+            { num: 24, file: '03_Chat_Messaging/24_group_chat.png', title: 'Group Chat', cat: '03_Chat_Messaging' },
+            { num: 25, file: '03_Chat_Messaging/25_voice_messages.png', title: 'Voice Messages', cat: '03_Chat_Messaging' },
+            { num: 26, file: '03_Chat_Messaging/26_video_call.png', title: 'Video Call', cat: '03_Chat_Messaging' },
+            { num: 27, file: '03_Chat_Messaging/27_stories_view.png', title: 'Stories View', cat: '03_Chat_Messaging' },
+            { num: 28, file: '03_Chat_Messaging/28_channels_community.png', title: 'Channels Community', cat: '03_Chat_Messaging' },
+            { num: 29, file: '03_Chat_Messaging/29_media_sharing.png', title: 'Media Sharing', cat: '03_Chat_Messaging' },
+            { num: 30, file: '03_Chat_Messaging/30_tablet_chat.png', title: 'Tablet Chat', cat: '03_Chat_Messaging', tablet: true },
+            { num: 31, file: '04_Ecommerce/31_product_listing.png', title: 'Product Listing', cat: '04_Ecommerce' },
+            { num: 32, file: '04_Ecommerce/32_product_detail.png', title: 'Product Detail', cat: '04_Ecommerce' },
+            { num: 33, file: '04_Ecommerce/33_shopping_cart.png', title: 'Shopping Cart', cat: '04_Ecommerce' },
+            { num: 34, file: '04_Ecommerce/34_checkout_flow.png', title: 'Checkout Flow', cat: '04_Ecommerce' },
+            { num: 35, file: '04_Ecommerce/35_order_tracking.png', title: 'Order Tracking', cat: '04_Ecommerce' },
+            { num: 36, file: '04_Ecommerce/36_wishlist.png', title: 'Wishlist', cat: '04_Ecommerce' },
+            { num: 37, file: '04_Ecommerce/37_payment_methods.png', title: 'Payment Methods', cat: '04_Ecommerce' },
+            { num: 38, file: '04_Ecommerce/38_reviews_ratings.png', title: 'Reviews & Ratings', cat: '04_Ecommerce' },
+            { num: 39, file: '04_Ecommerce/39_search_results.png', title: 'Search Results', cat: '04_Ecommerce' },
+            { num: 40, file: '04_Ecommerce/40_tablet_shop.png', title: 'Tablet Shop', cat: '04_Ecommerce', tablet: true },
+            { num: 41, file: '05_Social_Media/41_social_feed.png', title: 'Social Feed', cat: '05_Social_Media' },
+            { num: 42, file: '05_Social_Media/42_user_profile.png', title: 'User Profile', cat: '05_Social_Media' },
+            { num: 43, file: '05_Social_Media/43_create_post.png', title: 'Create Post', cat: '05_Social_Media' },
+            { num: 44, file: '05_Social_Media/44_notifications.png', title: 'Notifications', cat: '05_Social_Media' },
+            { num: 45, file: '05_Social_Media/45_discover_explore.png', title: 'Discover Explore', cat: '05_Social_Media' },
+            { num: 46, file: '05_Social_Media/46_live_stream.png', title: 'Live Stream', cat: '05_Social_Media' },
+            { num: 47, file: '05_Social_Media/47_reels_player.png', title: 'Reels Player', cat: '05_Social_Media' },
+            { num: 48, file: '05_Social_Media/48_photo_gallery.png', title: 'Photo Gallery', cat: '05_Social_Media' },
+            { num: 49, file: '05_Social_Media/49_direct_messages.png', title: 'Direct Messages', cat: '05_Social_Media' },
+            { num: 50, file: '05_Social_Media/50_tablet_social.png', title: 'Tablet Social', cat: '05_Social_Media', tablet: true },
+            { num: 51, file: '06_Music_Media/51_music_player.png', title: 'Music Player', cat: '06_Music_Media' },
+            { num: 52, file: '06_Music_Media/52_playlist_view.png', title: 'Playlist View', cat: '06_Music_Media' },
+            { num: 53, file: '06_Music_Media/53_podcast_player.png', title: 'Podcast Player', cat: '06_Music_Media' },
+            { num: 54, file: '06_Music_Media/54_video_streaming.png', title: 'Video Streaming', cat: '06_Music_Media' },
+            { num: 55, file: '06_Music_Media/55_lyrics_view.png', title: 'Lyrics View', cat: '06_Music_Media' },
+            { num: 56, file: '06_Music_Media/56_audio_equalizer.png', title: 'Audio Equalizer', cat: '06_Music_Media' },
+            { num: 57, file: '06_Music_Media/57_music_library.png', title: 'Music Library', cat: '06_Music_Media' },
+            { num: 58, file: '06_Music_Media/58_artist_page.png', title: 'Artist Page', cat: '06_Music_Media' },
+            { num: 59, file: '06_Music_Media/59_radio_stations.png', title: 'Radio Stations', cat: '06_Music_Media' },
+            { num: 60, file: '06_Music_Media/60_tablet_media.png', title: 'Tablet Media', cat: '06_Music_Media', tablet: true },
+            { num: 61, file: '07_Finance_Banking/61_bank_home.png', title: 'Bank Home', cat: '07_Finance_Banking' },
+            { num: 62, file: '07_Finance_Banking/62_send_money.png', title: 'Send Money', cat: '07_Finance_Banking' },
+            { num: 63, file: '07_Finance_Banking/63_spending_analytics.png', title: 'Spending Analytics', cat: '07_Finance_Banking' },
+            { num: 64, file: '07_Finance_Banking/64_investment_portfolio.png', title: 'Investment Portfolio', cat: '07_Finance_Banking' },
+            { num: 65, file: '07_Finance_Banking/65_transaction_history.png', title: 'Transactions', cat: '07_Finance_Banking' },
+            { num: 66, file: '07_Finance_Banking/66_bill_payments.png', title: 'Bill Payments', cat: '07_Finance_Banking' },
+            { num: 67, file: '07_Finance_Banking/67_savings_goals.png', title: 'Savings Goals', cat: '07_Finance_Banking' },
+            { num: 68, file: '07_Finance_Banking/68_stock_chart.png', title: 'Stock Chart', cat: '07_Finance_Banking' },
+            { num: 69, file: '07_Finance_Banking/69_qr_payment.png', title: 'QR Payment', cat: '07_Finance_Banking' },
+            { num: 70, file: '07_Finance_Banking/70_tablet_finance.png', title: 'Tablet Finance', cat: '07_Finance_Banking', tablet: true },
+            { num: 71, file: '08_Health_Fitness/71_fitness_home.png', title: 'Fitness Home', cat: '08_Health_Fitness' },
+            { num: 72, file: '08_Health_Fitness/72_workout_tracker.png', title: 'Workout Tracker', cat: '08_Health_Fitness' },
+            { num: 73, file: '08_Health_Fitness/73_nutrition_tracker.png', title: 'Nutrition Tracker', cat: '08_Health_Fitness' },
+            { num: 74, file: '08_Health_Fitness/74_sleep_tracker.png', title: 'Sleep Tracker', cat: '08_Health_Fitness' },
+            { num: 75, file: '08_Health_Fitness/75_meditation.png', title: 'Meditation', cat: '08_Health_Fitness' },
+            { num: 76, file: '08_Health_Fitness/76_running_map.png', title: 'Running Map', cat: '08_Health_Fitness' },
+            { num: 77, file: '08_Health_Fitness/77_workout_plans.png', title: 'Workout Plans', cat: '08_Health_Fitness' },
+            { num: 78, file: '08_Health_Fitness/78_health_vitals.png', title: 'Health Vitals', cat: '08_Health_Fitness' },
+            { num: 79, file: '08_Health_Fitness/79_body_progress.png', title: 'Body Progress', cat: '08_Health_Fitness' },
+            { num: 80, file: '08_Health_Fitness/80_tablet_health.png', title: 'Tablet Health', cat: '08_Health_Fitness', tablet: true },
+            { num: 81, file: '09_Food_Restaurant/81_food_delivery.png', title: 'Food Delivery', cat: '09_Food_Restaurant' },
+            { num: 82, file: '09_Food_Restaurant/82_restaurant_menu.png', title: 'Restaurant Menu', cat: '09_Food_Restaurant' },
+            { num: 83, file: '09_Food_Restaurant/83_recipe_detail.png', title: 'Recipe Detail', cat: '09_Food_Restaurant' },
+            { num: 84, file: '09_Food_Restaurant/84_table_reservation.png', title: 'Table Reservation', cat: '09_Food_Restaurant' },
+            { num: 85, file: '09_Food_Restaurant/85_meal_planner.png', title: 'Meal Planner', cat: '09_Food_Restaurant' },
+            { num: 86, file: '09_Food_Restaurant/86_grocery_list.png', title: 'Grocery List', cat: '09_Food_Restaurant' },
+            { num: 87, file: '09_Food_Restaurant/87_food_scanner.png', title: 'Food Scanner', cat: '09_Food_Restaurant' },
+            { num: 88, file: '09_Food_Restaurant/88_coffee_order.png', title: 'Coffee Order', cat: '09_Food_Restaurant' },
+            { num: 89, file: '09_Food_Restaurant/89_delivery_tracking.png', title: 'Delivery Tracking', cat: '09_Food_Restaurant' },
+            { num: 90, file: '09_Food_Restaurant/90_tablet_food.png', title: 'Tablet Food', cat: '09_Food_Restaurant', tablet: true },
+            { num: 91, file: '10_Travel_Maps/91_travel_explore.png', title: 'Travel Explore', cat: '10_Travel_Maps' },
+            { num: 92, file: '10_Travel_Maps/92_hotel_booking.png', title: 'Hotel Booking', cat: '10_Travel_Maps' },
+            { num: 93, file: '10_Travel_Maps/93_navigation_map.png', title: 'Navigation Map', cat: '10_Travel_Maps' },
+            { num: 94, file: '10_Travel_Maps/94_flight_booking.png', title: 'Flight Booking', cat: '10_Travel_Maps' },
+            { num: 95, file: '10_Travel_Maps/95_boarding_pass.png', title: 'Boarding Pass', cat: '10_Travel_Maps' },
+            { num: 96, file: '10_Travel_Maps/96_trip_planner.png', title: 'Trip Planner', cat: '10_Travel_Maps' },
+            { num: 97, file: '10_Travel_Maps/97_ride_hailing.png', title: 'Ride Hailing', cat: '10_Travel_Maps' },
+            { num: 98, file: '10_Travel_Maps/98_weather_app.png', title: 'Weather App', cat: '10_Travel_Maps' },
+            { num: 99, file: '10_Travel_Maps/99_places_nearby.png', title: 'Places Nearby', cat: '10_Travel_Maps' },
+            { num: 100, file: '10_Travel_Maps/100_tablet_travel.png', title: 'Tablet Travel', cat: '10_Travel_Maps', tablet: true },
+            { num: 101, file: '11_Education/101_learning_home.png', title: 'Learning Home', cat: '11_Education' }
+        ];
+
+        let currentFilter = 'all';
+        let currentLightboxIndex = 0;
+        let filteredDesigns = [...DESIGNS];
+
+        function init() {
+            buildFilters();
+            renderGallery();
+            updateStats();
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') navLightbox(-1);
+                if (e.key === 'ArrowRight') navLightbox(1);
+            });
+        }
+
+        function buildFilters() {
+            const bar = document.getElementById('filterBar');
+            const cats = [...new Set(DESIGNS.map(d => d.cat))];
+
+            cats.forEach(cat => {
+                const info = CATEGORIES[cat];
+                const count = DESIGNS.filter(d => d.cat === cat).length;
+                if (count === 0) return;
+
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.dataset.filter = cat;
+                btn.innerHTML = `${info.emoji} ${info.name}<span class="filter-count">${count}</span>`;
+                btn.onclick = () => setFilter(cat);
+                bar.appendChild(btn);
+            });
+        }
+
+        function setFilter(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.filter === cat);
+            });
+            renderGallery();
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            filteredDesigns = currentFilter === 'all' ? [...DESIGNS] : DESIGNS.filter(d => d.cat === currentFilter);
+
+            if (filteredDesigns.length === 0) {
+                gallery.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>Keine Designs in dieser Kategorie</p></div>';
+                return;
+            }
+
+            gallery.innerHTML = filteredDesigns.map((d, i) => {
+                const catInfo = CATEGORIES[d.cat];
+                return `
+                    <div class="card ${d.tablet ? 'tablet' : ''}" onclick="openLightbox(${i})" style="animation-delay: ${i * 30}ms">
+                        <div class="card-number">#${String(d.num).padStart(3, '0')}</div>
+                        ${d.tablet ? '<div class="card-type">Tablet</div>' : ''}
+                        <img class="card-img" src="${d.file}" alt="${d.title}" loading="lazy" onerror="this.parentElement.style.display='none'">
+                        <div class="card-overlay">
+                            <div class="card-title">${d.title}</div>
+                            <div class="card-category">${catInfo.emoji} ${catInfo.name}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalCount').textContent = DESIGNS.length;
+            const activeCats = [...new Set(DESIGNS.map(d => d.cat))].filter(c =>
+                DESIGNS.some(d => d.cat === c)
+            ).length;
+            document.getElementById('catCount').textContent = activeCats;
+        }
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const d = filteredDesigns[index];
+            const catInfo = CATEGORIES[d.cat];
+
+            document.getElementById('lightboxImg').src = d.file;
+            document.getElementById('lightboxTitle').textContent = `#${d.num} — ${d.title}`;
+            document.getElementById('lightboxCat').textContent = `${catInfo.emoji} ${catInfo.name}`;
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navLightbox(dir) {
+            currentLightboxIndex = (currentLightboxIndex + dir + filteredDesigns.length) % filteredDesigns.length;
+            const d = filteredDesigns[currentLightboxIndex];
+            const catInfo = CATEGORIES[d.cat];
+
+            document.getElementById('lightboxImg').src = d.file;
+            document.getElementById('lightboxTitle').textContent = `#${d.num} — ${d.title}`;
+            document.getElementById('lightboxCat').textContent = `${catInfo.emoji} ${catInfo.name}`;
+        }
+
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('lightbox')) closeLightbox();
+        });
+
+        init();
+    </script>
+</body>
+</html>
